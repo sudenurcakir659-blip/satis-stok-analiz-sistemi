@@ -1,0 +1,62 @@
+﻿UrunID,UrunAdi,KategoriID,BirimFiyat,Aktif
+1,Dizüstü Bilgisayar 14,1,28000.00,True
+2,Dizüstü Bilgisayar 16,1,42000.00,True
+3,Masaüstü PC,1,31000.00,True
+4,Monitör 24,1,5200.00,True
+5,Monitör 27,1,7900.00,True
+6,Mekanik Klavye,1,2100.00,True
+7,Kablosuz Mouse,1,750.00,True
+8,SSD 1TB,1,3200.00,True
+9,Webcam,1,1400.00,True
+10,USB Hub,1,480.00,True
+11,Akıllı Telefon A,2,18000.00,True
+12,Akıllı Telefon B,2,35000.00,True
+13,Akıllı Telefon C,2,52000.00,True
+14,Tablet 10,2,12500.00,True
+15,Akıllı Saat,2,6500.00,True
+16,Bluetooth Kulaklık,2,2400.00,True
+17,Powerbank,2,900.00,True
+18,Şarj Adaptörü,2,450.00,True
+19,Telefon Kılıfı,2,250.00,True
+20,Ekran Koruyucu,2,150.00,True
+21,Elektrikli Süpürge,3,7800.00,True
+22,Robot Süpürge,3,16500.00,True
+23,Kahve Makinesi,3,4200.00,True
+24,Su Isıtıcı,3,950.00,True
+25,Tost Makinesi,3,1600.00,True
+26,Blender,3,1850.00,True
+27,Ütü,3,2300.00,True
+28,Hava Fritözü,3,4800.00,True
+29,Mikrodalga Fırın,3,5600.00,True
+30,Vantilatör,3,1500.00,True
+31,Çalışma Masası,4,3900.00,True
+32,Ofis Koltuğu,4,5400.00,True
+33,Kitaplık,4,2700.00,True
+34,Dolap,4,8200.00,True
+35,Sehpa,4,1900.00,True
+36,Sandalye,4,1100.00,True
+37,TV Ünitesi,4,4300.00,True
+38,Komodin,4,1300.00,True
+39,Ayakkabılık,4,1700.00,True
+40,Raf Seti,4,850.00,True
+41,Defter Seti,5,198.00,True
+42,Kalem Seti,5,242.00,True
+43,Ajanda,5,176.00,True
+44,Hesap Makinesi,5,704.00,True
+45,Dosyalık,5,132.00,True
+46,Beyaz Tahta,5,858.00,True
+47,Zımba,5,154.00,True
+48,A4 Kağıt Kolisi,5,990.00,True
+49,Fosforlu Kalem,5,99.00,True
+50,Sırt Çantası,5,1210.00,True
+51,Yoga Matı,6,520.00,True
+52,Dambıl Seti,6,2600.00,True
+53,Koşu Bandı,6,19500.00,True
+54,Bisiklet,6,11500.00,True
+55,Futbol Topu,6,650.00,True
+56,Basketbol Topu,6,700.00,True
+57,Kamp Çadırı,6,3800.00,True
+58,Uyku Tulumu,6,1750.00,True
+59,Tenis Raketi,6,2900.00,True
+60,Matara,6,300.00,False
+61,Oyun Kolu,7,1800.00,True
