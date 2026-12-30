@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Hata{% endblock %}{% block content %}
+<div class="alert alert-danger"><h4>Bir hata oluştu</h4>{{message}}</div><a class="btn btn-primary" href="{{url_for('dashboard')}}">Dashboard'a dön</a>
+{% endblock %}

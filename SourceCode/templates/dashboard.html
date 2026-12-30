@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h2 class="fw-bold mb-1">Genel Bakış</h2><p class="text-secondary mb-0">Satış, müşteri ve stok göstergeleri</p></div><span class="badge text-bg-primary p-2">Canlı veritabanı verisi</span></div>
+<div class="row g-3 mb-4">
+{% for label,value in [('Müşteri Sayısı',kpi.MusteriSayisi),('Aktif Ürün',kpi.UrunSayisi),('Sipariş Sayısı',kpi.SiparisSayisi),('Toplam Ciro',kpi.ToplamCiro|money),('Ortalama Sepet',kpi.OrtalamaSepet|money),('Kritik Stok',kpi.KritikStokSayisi)] %}
+<div class="col-6 col-xl-2"><div class="kpi card h-100"><div class="card-body"><div class="text-secondary small">{{ label }}</div><div class="fs-4 fw-bold mt-2">{{ value }}</div></div></div></div>
+{% endfor %}</div>
+<div class="row g-3">
+{% for id,title in [('categoryChart','Kategoriye Göre Ciro'),('monthlyChart','Aylık Ciro'),('statusChart','Sipariş Durumları'),('regionChart','Bölgelere Göre Ciro'),('stockChart','En Düşük Stoklu Ürünler')] %}
+<div class="col-lg-6"><div class="card chart-card"><div class="card-body"><h5 class="fw-semibold">{{ title }}</h5><canvas id="{{ id }}" height="115"></canvas></div></div></div>
+{% endfor %}
+</div>
+<div class="card mt-4"><div class="card-body"><h5 class="fw-semibold">En Çok Satılan 10 Ürün</h5><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Ürün</th><th>Satılan Adet</th><th>Ciro</th></tr></thead><tbody>
+{% for p in top_products %}<tr><td>{{ p.UrunAdi }}</td><td>{{ p.Adet }}</td><td>{{ p.Ciro|money }}</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const chartData = {
+category: {{ category|tojson }}, monthly: {{ monthly|tojson }},
+status: {{ status|tojson }}, regions: {{ regions|tojson }}, stock: {{ stock|tojson }}
+};
+function draw(id, rows, type='bar') {
+ new Chart(document.getElementById(id), {type, data:{labels:rows.map(x=>x.Etiket),
+ datasets:[{label:'Değer',data:rows.map(x=>Number(x.Deger)),borderWidth:1}]},
+ options:{responsive:true,plugins:{legend:{display:type==='doughnut'}},scales:type==='doughnut'?{}:{y:{beginAtZero:true}}}});
+}
+draw('categoryChart',chartData.category);
+draw('monthlyChart',chartData.monthly,'line');
+draw('statusChart',chartData.status,'doughnut');
+draw('regionChart',chartData.regions);
+draw('stockChart',chartData.stock);
+</script>
+{% endblock %}

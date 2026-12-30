@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}SQL Raporları{% endblock %}{% block content %}
+<h2 class="fw-bold">SQL Sorgulama ve Raporlama</h2>
+<form class="row g-2 mb-3"><div class="col-md-8"><select class="form-select" name="id" onchange="this.form.querySelectorAll('[type=date]').forEach(e=>e.remove());this.form.submit()">
+{% for r in reports %}<option value="{{r.no}}" {% if r.no==report.no %}selected{% endif %}>{{r.no}}. {{r.name}}</option>{% endfor %}</select></div>
+{% if report.no==22 %}<div class="col-auto"><input class="form-control" type="date" name="start" value="{{start}}"></div><div class="col-auto"><input class="form-control" type="date" name="end" value="{{end}}"></div>{% endif %}
+<div class="col-auto"><button class="btn btn-primary">Çalıştır</button></div></form>
+<div class="card mb-3"><div class="card-body"><h5>{{report.no}}. {{report.name}}</h5><p><b>Amaç:</b> {{report.purpose}}<br><b>SQL tekniği:</b> {{report.technique}}</p>
+<details><summary>SQL kodunu gör</summary><pre class="sql">{{report.sql}}</pre></details><p class="mb-0">Kayıt sayısı: {{result|length}}</p></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-sm table-striped mb-0">
+{% if result %}<thead><tr>{% for k in result[0] %}<th>{{k}}</th>{% endfor %}</tr></thead>{% endif %}
+<tbody>{% for row in result %}<tr>{% for v in row.values() %}<td>{{v}}</td>{% endfor %}</tr>{% else %}<tr><td>Sonuç bulunamadı.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

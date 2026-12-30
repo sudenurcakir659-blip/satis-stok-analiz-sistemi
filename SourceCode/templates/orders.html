@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Siparişler{% endblock %}{% block content %}
+<h2 class="fw-bold">Siparişler</h2>
+<form class="row g-2 mb-3" method="post" action="{{url_for('order_add')}}">
+{% for name,label,rows,key,text in [('customer','Müşteri',customers,'MusteriID','AdSoyad'),('product','Ürün',products,'UrunID','UrunAdi'),('depot','Depo',depots,'DepoID','DepoAdi')] %}
+<div class="col-md-3"><select class="form-select" name="{{name}}" required><option value="">{{label}}</option>{% for r in rows %}<option value="{{r[key]}}">{{r[text]}}</option>{% endfor %}</select></div>{% endfor %}
+<div class="col-md-1"><input class="form-control" type="number" name="qty" min="1" value="1" required></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Sipariş ver</button></div></form>
+<form class="row g-2 mb-3"><div class="col-auto"><input class="form-control" type="date" name="start" value="{{start}}"></div><div class="col-auto"><input class="form-control" type="date" name="end" value="{{end}}"></div>
+<div class="col-auto"><select class="form-select" name="status"><option value="">Tüm durumlar</option>{% for d in ['Hazırlanıyor','Kargoda','Teslim Edildi','İptal'] %}<option {% if d==status %}selected{% endif %}>{{d}}</option>{% endfor %}</select></div>
+<div class="col-auto"><button class="btn btn-outline-primary">Filtrele</button></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>No</th><th>Tarih</th><th>Müşteri</th><th>Depo</th><th>Durum</th><th>Tutar</th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{o.SiparisID}}</td><td>{{o.SiparisTarihi}}</td><td>{{o.Musteri}}</td><td>{{o.DepoAdi}}</td><td>{{o.Durum}}</td><td>{{o.Tutar|money if o.Tutar else '-'}}</td></tr>{% else %}<tr><td colspan="6">Kayıt bulunamadı.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

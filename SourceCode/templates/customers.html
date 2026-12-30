@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Müşteri Yönetimi{% endblock %}{% block content %}
+<h2 class="fw-bold">Müşteri Yönetimi</h2><p class="text-secondary">Müşteri ekleme, arama ve silme işlemleri</p>
+<div class="card mb-4"><div class="card-body"><h5>Yeni Müşteri Ekle</h5><form class="row g-2" method="post" action="{{url_for('customer_add')}}">
+<div class="col-md-2"><input class="form-control" name="first_name" placeholder="Ad" required></div><div class="col-md-2"><input class="form-control" name="last_name" placeholder="Soyad" required></div>
+<div class="col-md-3"><input class="form-control" type="email" name="email" placeholder="E-posta" required></div><div class="col-md-2"><input class="form-control" name="phone" placeholder="Telefon"></div>
+<div class="col-md-2"><select class="form-select" name="city_id" required><option value="">Şehir</option>{% for c in cities %}<option value="{{c.SehirID}}">{{c.SehirAdi}}</option>{% endfor %}</select></div>
+<div class="col-md-1"><button class="btn btn-primary w-100">Ekle</button></div></form></div></div>
+<form class="input-group mb-3" method="get"><input class="form-control" name="q" value="{{term}}" placeholder="Ad, soyad veya e-posta ara"><select class="form-select" name="city"><option value="0">Tüm şehirler</option>{% for c in cities %}<option value="{{c.SehirID}}" {% if c.SehirID==city %}selected{% endif %}>{{c.SehirAdi}}</option>{% endfor %}</select>
+<span class="input-group-text">Kayıt tarihi</span><input class="form-control" type="date" name="start" value="{{start}}"><input class="form-control" type="date" name="end" value="{{end}}"><button class="btn btn-outline-primary">Filtrele</button><a class="btn btn-outline-secondary" href="{{url_for('customers')}}">Temizle</a></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>ID</th><th>Ad Soyad</th><th>E-posta</th><th>Telefon</th><th>Şehir</th><th>Kayıt</th><th></th></tr></thead><tbody>
+{% for c in customers %}<tr><td>{{c.MusteriID}}</td><td>{{c.Ad}} {{c.Soyad}}</td><td>{{c.Email}}</td><td>{{c.Telefon or '-'}}</td><td>{{c.SehirAdi}}</td><td>{{c.KayitTarihi}}</td><td><details class="d-inline-block me-2"><summary>Düzenle</summary><form method="post" action="{{url_for('customer_update',customer_id=c.MusteriID)}}">
+<input class="form-control" name="first_name" value="{{c.Ad}}" required><input class="form-control" name="last_name" value="{{c.Soyad}}" required>
+<input class="form-control" type="email" name="email" value="{{c.Email}}" required><input class="form-control" name="phone" value="{{c.Telefon or ''}}">
+<button class="btn btn-sm btn-primary">Kaydet</button></form></details><form class="d-inline" method="post" action="{{url_for('customer_delete',customer_id=c.MusteriID)}}" onsubmit="return confirm('Müşteri silinsin mi?')"><button class="btn btn-sm btn-outline-danger">Sil</button></form></td></tr>{% else %}<tr><td colspan="7" class="text-center">Kayıt bulunamadı.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

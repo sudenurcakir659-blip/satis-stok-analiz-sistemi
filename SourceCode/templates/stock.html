@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Stok Takibi{% endblock %}{% block content %}
+<h2 class="fw-bold">Stok Takibi</h2><p class="text-secondary">Depolardaki güncel stok seviyeleri</p>
+<form class="row g-2 mb-3">{% for name,all,rows,key,text,sel in [('depot','Tüm depolar',depots,'DepoID','DepoAdi',depot),('category','Tüm kategoriler',categories,'KategoriID','KategoriAdi',category)] %}
+<div class="col-md-3"><select class="form-select" name="{{name}}"><option value="0">{{all}}</option>{% for r in rows %}<option value="{{r[key]}}" {% if r[key]==sel %}selected{% endif %}>{{r[text]}}</option>{% endfor %}</select></div>{% endfor %}
+<div class="col-auto form-check mt-3"><input class="form-check-input" type="checkbox" name="critical" value="1" id="kr" {% if critical %}checked{% endif %}><label class="form-check-label" for="kr">Sadece kritik stok</label></div>
+<div class="col-auto"><button class="btn btn-outline-primary">Filtrele</button> <a class="btn btn-outline-secondary" href="{{url_for('stock_page')}}">Temizle</a></div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0"><thead><tr><th>Ürün</th><th>Depo</th><th>Miktar</th><th>Kritik Seviye</th><th>Durum</th></tr></thead><tbody>
+{% for s in stock %}<tr><td>{{s.UrunAdi}}</td><td>{{s.DepoAdi}}</td><td>{{s.Miktar}}</td><td>{{s.KritikSeviye}}</td><td>{% if s.Durum=='Tükendi' %}<span class="badge text-bg-danger">{{s.Durum}}</span>{% elif s.Durum=='Kritik' %}<span class="badge text-bg-warning">{{s.Durum}}</span>{% else %}<span class="badge text-bg-success">{{s.Durum}}</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

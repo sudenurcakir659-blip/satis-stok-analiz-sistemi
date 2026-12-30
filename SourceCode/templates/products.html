@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Ürün Yönetimi{% endblock %}{% block content %}
+<h2 class="fw-bold">Ürün Yönetimi</h2><p class="text-secondary">Ürün ekleme, arama, güncelleme ve silme işlemleri</p>
+<div class="card mb-4"><div class="card-body"><h5>Yeni Ürün Ekle</h5><form class="row g-2" method="post" action="{{ url_for('product_add') }}">
+<div class="col-md-3"><input class="form-control" name="name" placeholder="Ürün adı" required></div>
+<div class="col-md-3"><select class="form-select" name="category_id" required><option value="">Kategori seçin</option>{% for c in categories %}<option value="{{ c.KategoriID }}">{{ c.KategoriAdi }}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" type="number" min="0.01" step="0.01" name="price" placeholder="Birim fiyat" required></div>
+<div class="col-md-2"><input class="form-control" type="number" min="0" name="stock" value="0" placeholder="Stok"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Ürün Ekle</button></div></form></div></div>
+<form class="input-group mb-3" method="get"><input class="form-control" name="q" value="{{ term }}" placeholder="Ürün adına göre ara"><select class="form-select" name="category"><option value="0">Tüm kategoriler</option>{% for c in categories %}<option value="{{c.KategoriID}}" {% if c.KategoriID==category %}selected{% endif %}>{{c.KategoriAdi}}</option>{% endfor %}</select><button class="btn btn-outline-primary">Filtrele</button><a class="btn btn-outline-secondary" href="{{ url_for('products') }}">Temizle</a></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>ID</th><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.UrunID }}</td><td>{{ p.UrunAdi }}</td><td>{{ p.KategoriAdi }}</td><td>{{ p.BirimFiyat|money }}</td><td>{{ p.Stok }}</td><td>{{ 'Aktif' if p.Aktif else 'Pasif' }}</td><td>
+<button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit{{p.UrunID}}">Düzenle</button>
+<form class="d-inline" method="post" action="{{ url_for('product_delete',product_id=p.UrunID) }}" onsubmit="return confirm('Ürün silinsin mi?')"><button class="btn btn-sm btn-outline-danger">Sil</button></form>
+<div class="modal fade" id="edit{{p.UrunID}}"><div class="modal-dialog"><div class="modal-content"><form method="post" action="{{ url_for('product_update',product_id=p.UrunID) }}"><div class="modal-header"><h5>Ürünü Güncelle</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body">
+<label class="form-label">Ürün adı</label><input class="form-control mb-2" name="name" value="{{p.UrunAdi}}" required>
+<label class="form-label">Kategori</label><select class="form-select mb-2" name="category_id">{% for c in categories %}<option value="{{c.KategoriID}}" {% if c.KategoriAdi==p.KategoriAdi %}selected{% endif %}>{{c.KategoriAdi}}</option>{% endfor %}</select>
+<label class="form-label">Fiyat</label><input class="form-control mb-2" name="price" type="number" min="0.01" step="0.01" value="{{p.BirimFiyat}}" required>
+<label class="form-label">Durum</label><select class="form-select" name="active"><option value="1" {% if p.Aktif %}selected{% endif %}>Aktif</option><option value="0" {% if not p.Aktif %}selected{% endif %}>Pasif</option></select>
+</div><div class="modal-footer"><button class="btn btn-primary">Kaydet</button></div></form></div></div></div>
+</td></tr>{% else %}<tr><td colspan="7" class="text-center text-secondary">Kayıt bulunamadı.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}
